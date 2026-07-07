@@ -1,0 +1,5 @@
+https://datasearch.globe.gov
+https://datasearch.globe.gov/gtm.js
+https://datasearch.globe.gov/ajax.googleapis.com/ajax/libs/jquery/3.6.1/jquery.min.js
+https://vis.globe.gov/GLOBE/adat-under-construction.html
+http://vis.globe.gov/GLOBE/adat-under-construction.html

@@ -1,0 +1,57 @@
+[
+  {
+    "role": "practitioner",
+    "position": "against",
+    "argument": "In practice, AI works best as a support tool, not a replacement for teachers. Good teaching depends on judgment, motivation, classroom management, and reading emotional and social cues in real time, which AI still handles poorly. The schools that get results use AI to extend teacher capacity, not remove the human adult students rely on.",
+    "evidence": [
+      "Students learn more consistently when they get human feedback, accountability, and encouragement, especially when they are confused, disengaged, or struggling.",
+      "Classrooms are not just content delivery systems; teachers manage behavior, adapt pacing, resolve conflict, and build trust in ways current AI systems cannot reliably do.",
+      "Real deployments show AI is useful for tutoring, drafting materials, and personalization, but outcomes depend heavily on teacher oversight, correction, and integration."
+    ],
+    "confidence": 0.94
+  },
+  {
+    "role": "skeptic",
+    "position": "against",
+    "argument": "AI should not replace teachers because teaching is not just content delivery; it requires judgment, emotional support, classroom management, and ethical responsibility that current systems do not reliably provide. Replacing teachers with AI would increase risks around misinformation, bias, privacy, and unequal learning outcomes while removing the human relationships that strongly affect motivation and development.",
+    "evidence": [
+      "Students learn better when they have strong relationships with trusted adults, and teachers provide mentorship, social feedback, and motivation that AI cannot genuinely replicate.",
+      "AI systems can hallucinate, reflect bias in training data, and give inconsistent explanations, which creates reliability and fairness risks in high-stakes learning environments.",
+      "Schools also handle safeguarding, conflict resolution, disability accommodations, and family communication, all of which require human accountability and contextual judgment."
+    ],
+    "confidence": 0.95
+  },
+  {
+    "role": "historian",
+    "position": "against",
+    "argument": "Past technological transitions in education, from printed textbooks to radio, television, and computers, repeatedly promised to replace teachers but instead worked best when they amplified human instruction. Teaching is not only information delivery; history shows it is also mentorship, socialization, moral formation, and adaptation to local context, roles machines have consistently failed to fully assume.",
+    "evidence": [
+      "The spread of mass print did not eliminate teachers; it increased the value of instructors who could interpret texts, guide discussion, and teach critical judgment.",
+      "Twentieth-century educational radio and television were promoted as scalable substitutes for classrooms, yet they proved most effective as supplements because students still needed human feedback, discipline, and encouragement.",
+      "The computer and internet revolutions expanded access to knowledge, but schools did not become teacherless; instead, the flood of information made trusted adults more important for curation, motivation, and social development."
+    ],
+    "confidence": 0.94
+  },
+  {
+    "role": "futurist",
+    "position": "against",
+    "argument": "Over the next decade, AI will become a powerful co-teacher that personalizes lessons, assessments, and tutoring at massive scale, but it should not replace human teachers. Education is not only information transfer; it depends on trust, social modeling, motivation, ethical judgment, and real-time emotional support that AI will improve at simulating but remain structurally weak at owning.",
+    "evidence": [
+      "Current AI systems already outperform traditional software at adaptive tutoring and instant feedback, suggesting they will take over routine instructional tasks rather than the full human role.",
+      "Developmental research consistently shows that student outcomes depend heavily on relationships, belonging, and teacher expectations, which are social factors not reducible to content delivery.",
+      "As AI becomes cheaper and more embedded in schools, the most likely trajectory is a hybrid model where one human teacher orchestrates many AI tools, increasing leverage instead of eliminating the adult educator."
+    ],
+    "confidence": 0.86
+  },
+  {
+    "role": "optimist",
+    "position": "for",
+    "argument": "AI should replace teachers in the primary instructional role because it can deliver truly personalized, always-available education at a scale humans cannot match. With adaptive tutoring, instant feedback, and multimodal support, AI can make high-quality learning more effective, more affordable, and more accessible for every student.",
+    "evidence": [
+      "Intelligent tutoring systems have consistently improved learning outcomes by adapting lessons and practice to each student's pace and gaps.",
+      "AI can provide 24/7 one-on-one instruction at near-zero marginal cost, which could dramatically expand access in regions facing teacher shortages.",
+      "Modern AI tools already offer real-time translation, speech support, and accessibility features that help multilingual learners and students with disabilities participate more fully."
+    ],
+    "confidence": 0.9
+  }
+]

@@ -1,0 +1,19 @@
+[submodule "skills/humanizer"]
+	path = skills/humanizer
+	url = https://github.com/blader/humanizer.git
+
+[submodule "skills/ui-ux-pro-max"]
+	path = skills/ui-ux-pro-max
+	url = https://github.com/nextlevelbuilder/ui-ux-pro-max-skill.git
+
+[submodule "skills/codex-handoff"]
+	path = skills/codex-handoff
+	url = https://github.com/philipbankier/codex-handoff.git
+
+[submodule "skills/agent-cli-skills"]
+	path = skills/agent-cli-skills
+	url = https://github.com/philipbankier/agent-cli-skills.git
+
+[submodule "skills/frontend-design"]
+	path = skills/frontend-design
+	url = https://github.com/anthropics/claude-code.git

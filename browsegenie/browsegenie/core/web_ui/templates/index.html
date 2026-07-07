@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>BrowseGenie</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/static/css/variables.css"/>
+<link rel="stylesheet" href="/static/css/layout.css"/>
+<link rel="stylesheet" href="/static/css/components.css"/>
+<link rel="stylesheet" href="/static/css/panels.css"/>
+<link rel="stylesheet" href="/static/css/tokens.css"/>
+<link rel="stylesheet" href="/static/css/agent.css"/>
+<link rel="stylesheet" href="/static/css/browser_agent.css"/>
+<link rel="stylesheet" href="/static/css/voice_input.css"/>
+</head>
+<body>
+<div class="app">
+
+  <!-- ════════════════════════════════════════════════════════════════════
+       MAIN COLUMN
+  ═════════════════════════════════════════════════════════════════════ -->
+  <div class="main-col">
+
+    <!-- Header -->
+    <header>
+      <div class="logo">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="2"/>
+          <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+        </svg>
+        BrowseGenie
+        <span class="badge">v{{ version }}</span>
+      </div>
+      <div class="header-right">
+        <div class="header-links">
+          <a href="https://github.com/pushpenderindia/browsegenie" target="_blank">GitHub</a>
+          <a href="https://github.com/pushpenderindia/browsegenie/wiki" target="_blank">Docs</a>
+        </div>
+        <div class="main-tabs">
+          <button class="main-tab active" id="main-tab-scraper" onclick="switchMainTab('scraper')">Scraper</button>
+          <button class="main-tab" id="main-tab-browser-agent" onclick="switchMainTab('browser-agent')">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>
+            </svg>
+            Browser Agent
+          </button>
+        </div>
+        <button class="btn-sidebar-toggle" id="sidebar-toggle-btn" onclick="toggleSidebar()">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+          </svg>
+          AI Agent
+        </button>
+      </div>
+    </header>
+
+  <!-- ── Scraper tab ────────────────────────────────────────────── -->
+  <div id="tab-scraper">
+
+    <!-- Multi-URL input -->
+    <div class="url-section">
+      <div id="url-list"><!-- rendered by urls.js --></div>
+      <div class="url-footer">
+        <button class="btn btn-ghost btn-sm" onclick="addUrlRow()">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Add URL
+        </button>
+        <div class="url-spacer"></div>
+        <button class="btn btn-primary" id="scrape-btn" onclick="startScrape()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="5 3 19 12 5 21 5 3"/>
+          </svg>
+          Scrape
+        </button>
+      </div>
+    </div>
+
+    <!-- Configuration -->
+    <div class="config-card">
+      <div class="config-row">
+        <!-- Provider -->
+        <div class="field-group">
+          <label class="fg-label">Provider</label>
+          <select id="provider" onchange="onProviderChange()"></select>
+        </div>
+        <!-- Model -->
+        <div class="field-group">
+          <label class="fg-label">Model</label>
+          <div class="model-wrap">
+            <select id="model" onchange="onModelChange()"></select>
+            <div class="model-status" id="model-spinner" style="display:none">
+              <div class="spinner spinner-sm"></div>
+            </div>
+          </div>
+        </div>
+        <!-- API Key -->
+        <div class="field-group grow2">
+          <label class="fg-label">API Key</label>
+          <div class="api-key-wrap">
+            <input type="password" id="api-key" placeholder="Paste your API key here" autocomplete="off" oninput="onApiKeyInput()"/>
+            <button class="btn btn-ghost" onclick="toggleKey()" title="Show / hide key">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            </button>
+          </div>
+          <div class="key-hint" id="key-hint"></div>
+        </div>
+      </div>
+
+      <div class="config-row">
+        <!-- Extraction fields -->
+        <div class="field-group grow2">
+          <label class="fg-label">Fields to Extract</label>
+          <div class="tags-wrap" id="tags-wrap" onclick="document.getElementById('field-input').focus()">
+            <input type="text" id="field-input" placeholder="Type a field name and press Enter…" onkeydown="onFieldKeydown(event)"/>
+          </div>
+        </div>
+        <!-- Output format -->
+        <div class="field-group">
+          <label class="fg-label">Output Format</label>
+          <div class="radio-group">
+            <label><input type="radio" name="format" value="csv" checked/> CSV</label>
+            <label><input type="radio" name="format" value="json"/> JSON</label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Status bar -->
+    <div class="status-bar">
+      <span class="status-dot dot-idle" id="status-dot"></span>
+      <span id="status-text">Ready</span>
+    </div>
+
+    <!-- Token usage bar -->
+    <div class="token-bar" id="token-bar">
+      <span class="token-icon">⚡</span>
+      <span class="token-total" id="token-total">0</span>
+      <span style="color:var(--text2)">tokens</span>
+      <span class="token-split">
+        (<span class="in" id="token-in">0</span> prompt&nbsp;/&nbsp;<span class="out" id="token-out">0</span> completion)
+      </span>
+      <span class="token-cache" id="token-cache" style="display:none"></span>
+      <button class="btn btn-ghost" onclick="openTokenModal()">Breakdown →</button>
+    </div>
+
+    <!-- Output panels -->
+    <div class="output-grid">
+
+      <!-- Results panel -->
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">Results</span>
+          <div class="panel-actions">
+            <button class="btn btn-ghost btn-sm" onclick="copyResults()">Copy</button>
+            <button class="btn btn-ghost btn-sm" onclick="downloadResults()">Download</button>
+          </div>
+        </div>
+        <div class="results-body" id="results-body">
+          <div class="placeholder-msg">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="3" y="3" width="18" height="18" rx="2"/>
+              <path d="M9 9h6M9 13h4"/>
+            </svg>
+            <span>Results will appear here</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Terminal logs -->
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">Terminal Logs</span>
+          <div class="panel-actions">
+            <button class="btn btn-ghost btn-sm" onclick="clearLogs()">Clear</button>
+          </div>
+        </div>
+        <div class="terminal" id="terminal">
+          <div class="term-prompt">$ browsegenie-ui --ready</div>
+        </div>
+      </div>
+
+    </div><!-- /.output-grid -->
+
+    <footer>
+      BrowseGenie &nbsp;·&nbsp; AI-powered web scraping &nbsp;·&nbsp;
+      <a href="https://github.com/pushpenderindia/browsegenie" target="_blank">GitHub</a>
+    </footer>
+
+  </div><!-- /#tab-scraper -->
+
+
+  <!-- ── Browser Agent tab ───────────────────────────────────── -->
+  <div id="tab-browser-agent" style="display:none">
+
+    <div class="ba-task-section">
+      <div class="ba-task-wrap">
+        <textarea id="ba-task" rows="3"
+          placeholder="Describe what you want the browser agent to do…&#10;&#10;Example: Go to google.com, search for 'Python tutorials', and list the top 5 results with their titles and URLs."></textarea>
+      </div>
+      <div class="ba-task-footer">
+        <label class="ba-headless-label">
+          <input type="checkbox" id="ba-headless" checked/>
+          Headless mode
+        </label>
+        <div id="ba-voice-container"></div>
+        <div style="flex:1"></div>
+        <button class="btn btn-ghost btn-sm" id="ba-stop-btn" onclick="baStop()" disabled>Stop</button>
+        <button class="btn btn-primary" id="ba-start-btn" onclick="baStart()">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="5 3 19 12 5 21 5 3"/>
+          </svg>
+          Run Agent
+        </button>
+      </div>
+    </div>
+
+    <div class="ba-status-bar">
+      <span class="status-dot dot-idle" id="ba-status-dot"></span>
+      <span id="ba-status-text">Ready — uses Provider / Model / API Key from the Scraper tab</span>
+    </div>
+
+    <div class="token-bar" id="ba-token-bar">
+      <span class="token-icon">⚡</span>
+      <span class="token-total" id="ba-token-total">0</span>
+      <span style="color:var(--text2)">tokens</span>
+      <span class="token-split">
+        (<span class="in" id="ba-token-in">0</span> prompt&nbsp;/&nbsp;<span class="out" id="ba-token-out">0</span> completion)
+      </span>
+      <span class="token-cache" id="ba-token-cache" style="display:none"></span>
+      <button class="btn btn-ghost" onclick="openTokenModal('ba-')">Breakdown →</button>
+    </div>
+
+    <div class="ba-layout">
+
+      <!-- Activity log -->
+      <div class="ba-log-panel panel">
+        <div class="panel-header">
+          <span class="panel-title">Agent Activity</span>
+          <div class="panel-actions">
+            <button class="btn btn-ghost btn-sm" onclick="baClearLog()">Clear</button>
+          </div>
+        </div>
+        <div class="ba-log-body" id="ba-log-body">
+          <div class="ba-empty-log">Start a task to see agent activity here.</div>
+        </div>
+      </div>
+
+      <!-- Browser preview -->
+      <div class="ba-preview-panel panel">
+        <div class="panel-header">
+          <span class="panel-title">Browser Preview</span>
+          <!-- LIVE badge (shown during CDP stream) -->
+          <span class="ba-live-badge" id="ba-live-badge">
+            <span class="ba-live-dot"></span>
+            LIVE
+          </span>
+          <span class="ba-page-url" id="ba-page-url"></span>
+          <!-- Control mode switcher -->
+          <div class="ba-mode-switcher" title="Control mode">
+            <button class="ba-mode-btn" data-mode="agent-only" onclick="baSetMode('agent-only')">Agent</button>
+            <button class="ba-mode-btn active" data-mode="shared" onclick="baSetMode('shared')">Shared</button>
+            <button class="ba-mode-btn" data-mode="human-only" onclick="baSetMode('human-only')">Human</button>
+          </div>
+        </div>
+        <div class="ba-preview-body" id="ba-preview-body">
+          <div class="ba-preview-empty" id="ba-preview-empty">
+            <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="3" width="20" height="14" rx="2"/>
+              <path d="M8 21h8M12 17v4"/>
+            </svg>
+            <span>Browser preview will appear here</span>
+          </div>
+          <img id="ba-screenshot" src="" alt="Browser screenshot" style="display:none; width:100%; height:100%; object-fit:contain;"/>
+        </div>
+
+        <!-- Playback controls (revealed after task done) -->
+        <div class="ba-playback-wrap" id="ba-playback-wrap" style="display:none">
+          <input type="range" class="ba-timeline" id="ba-timeline" min="0" max="0" value="0"
+                 oninput="baSeekFrame(this.value)"/>
+          <div class="ba-playback-row">
+            <div class="ba-playback-btns">
+              <button class="ba-pb-btn" onclick="baFirstFrame()" title="First frame">⏮</button>
+              <button class="ba-pb-btn" onclick="baPrevFrame()"  title="Previous frame">⏴</button>
+              <button class="ba-pb-btn ba-pb-play" id="ba-play-btn" onclick="baPlayPause()" title="Play / Pause">▶</button>
+              <button class="ba-pb-btn" onclick="baNextFrame()"  title="Next frame">⏵</button>
+              <button class="ba-pb-btn" onclick="baLastFrame()"  title="Last frame">⏭</button>
+            </div>
+            <span class="ba-frame-counter" id="ba-frame-counter">0 / 0</span>
+            <span class="ba-frame-label"   id="ba-frame-label"></span>
+          </div>
+        </div>
+
+        <div class="ba-result-section" id="ba-result-section" style="display:none">
+          <div class="ba-result-title">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Task Result
+          </div>
+          <div class="ba-result-body" id="ba-result-body"></div>
+        </div>
+      </div>
+
+    </div><!-- /.ba-layout -->
+
+    <footer>
+      BrowseGenie &nbsp;·&nbsp; Browser Agent &nbsp;·&nbsp;
+      <a href="https://github.com/pushpenderindia/browsegenie" target="_blank">GitHub</a>
+    </footer>
+
+  </div><!-- /#tab-browser-agent -->
+
+
+  </div><!-- /.main-col -->
+
+
+  <!-- ════════════════════════════════════════════════════════════════════
+       AI AGENT SIDEBAR  —  chat interface
+  ═════════════════════════════════════════════════════════════════════ -->
+  <div class="agent-sidebar" id="agent-sidebar">
+
+    <!-- Header -->
+    <div class="agent-hdr">
+      <div class="agent-hdr-title">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+        </svg>
+        AI Agent
+      </div>
+      <button class="btn-close" onclick="toggleSidebar()" title="Close">×</button>
+    </div>
+
+    <!-- Chat messages -->
+    <div class="chat-messages" id="chat-messages">
+      <!-- Welcome bubble -->
+      <div class="chat-msg agent">
+        <div class="chat-bubble">
+          Hi! 👋 Tell me what you want to scrape and I'll plan it for you.
+          <br/><br/>
+          <span style="color:var(--text2);font-size:12px">
+            e.g. <em>"Extract MacBook prices from amazon.in and flipkart.in — I need current_price, original_price, product_url, image_url"</em>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chat input -->
+    <div class="chat-input-area">
+      <textarea
+        id="chat-input"
+        class="chat-input"
+        placeholder="Describe what you want to scrape…"
+        rows="1"
+        onkeydown="onChatKeydown(event)"
+        oninput="this.style.height='auto';this.style.height=Math.min(this.scrollHeight,110)+'px'"
+      ></textarea>
+      <button class="chat-send-btn" id="chat-send-btn" onclick="sendChatMessage()" title="Send (Enter)">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="22" y1="2" x2="11" y2="13"/>
+          <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+        </svg>
+      </button>
+    </div>
+
+  </div><!-- /.agent-sidebar -->
+
+
+  <!-- Token breakdown modal (fixed overlay, outside columns) -->
+  <div class="modal-overlay" id="token-modal" onclick="onModalOverlayClick(event)">
+    <div class="modal">
+      <div class="modal-header">
+        <span class="modal-title">⚡ Token Usage Breakdown</span>
+        <button class="modal-close" onclick="closeTokenModal()">×</button>
+      </div>
+      <div class="modal-body" id="token-modal-body"></div>
+    </div>
+  </div>
+
+</div><!-- /.app -->
+
+<!-- JS modules (order: state/utils first, then feature modules, app last) -->
+<script src="/static/js/state.js"></script>
+<script src="/static/js/utils.js"></script>
+<script src="/static/js/terminal.js"></script>
+<script src="/static/js/providers.js"></script>
+<script src="/static/js/fields.js"></script>
+<script src="/static/js/urls.js"></script>
+<script src="/static/js/results.js"></script>
+<script src="/static/js/tokens.js"></script>
+<script src="/static/js/scrape.js"></script>
+<script src="/static/js/agent.js"></script>
+<script src="/static/js/browser_agent.js"></script>
+<script src="/static/js/voice_input.js"></script>
+<script src="/static/js/app.js"></script>
+</body>
+</html>

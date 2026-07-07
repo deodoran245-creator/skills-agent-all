@@ -1,0 +1,109 @@
+{
+  "name": "agentBootstrap",
+  "version": "1.0.0",
+  "description": "A curated starter pack of AI agent skills for coding, design, writing, marketing, and workflow. One URL, one command — your agent is ready.",
+  "author": "philipbankier",
+  "license": "MIT",
+  "homepage": "https://github.com/Kairox-Agents/agent-bootloader",
+  "platforms": ["openclaw", "claude-code", "codex", "cursor", "gemini-cli", "agentskills"],
+  "skills": [
+    {
+      "name": "humanizer",
+      "source": "github.com/blader/humanizer",
+      "type": "submodule",
+      "category": "writing",
+      "description": "Remove AI writing patterns, make text sound human and natural"
+    },
+    {
+      "name": "ui-ux-pro-max",
+      "source": "github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "type": "submodule",
+      "category": "design",
+      "description": "UI/UX design intelligence — 50+ styles, 161 palettes, 57 font pairings, 99 UX guidelines"
+    },
+    {
+      "name": "codex-handoff",
+      "source": "github.com/philipbankier/codex-handoff",
+      "type": "submodule",
+      "category": "workflow",
+      "description": "Offload coding plans to Codex CLI with supervisor/judge loop"
+    },
+    {
+      "name": "agent-cli-skills",
+      "source": "github.com/philipbankier/agent-cli-skills",
+      "type": "submodule",
+      "category": "development",
+      "description": "CLI productivity skills for AI agents"
+    },
+    {
+      "name": "frontend-design",
+      "source": "github.com/anthropics/claude-code/plugins/frontend-design",
+      "type": "submodule",
+      "category": "design",
+      "description": "Production-grade frontend interfaces that avoid generic AI aesthetics"
+    },
+    {
+      "name": "brainstorming",
+      "source": "github.com/obra/superpowers (cherry-picked)",
+      "type": "vendored",
+      "category": "workflow",
+      "description": "Collaborative design and spec creation before implementation. Explores intent, requirements, and approaches."
+    },
+    {
+      "name": "writing-plans",
+      "source": "github.com/obra/superpowers (cherry-picked)",
+      "type": "vendored",
+      "category": "workflow",
+      "description": "Turn specs into bite-sized implementation plans with TDD and frequent commits"
+    },
+    {
+      "name": "test-driven-development",
+      "source": "github.com/obra/superpowers (cherry-picked)",
+      "type": "vendored",
+      "category": "development",
+      "description": "Strict TDD workflow — write test first, watch it fail, minimal code to pass"
+    },
+    {
+      "name": "systematic-debugging",
+      "source": "github.com/obra/superpowers (cherry-picked)",
+      "type": "vendored",
+      "category": "development",
+      "description": "Root-cause-first debugging methodology — no random fixes, evidence before claims"
+    },
+    {
+      "name": "verification-before-completion",
+      "source": "github.com/obra/superpowers (cherry-picked)",
+      "type": "vendored",
+      "category": "quality",
+      "description": "Evidence before claims — run verification commands before claiming work is done"
+    },
+    {
+      "name": "linkedin-post",
+      "source": "first-party",
+      "type": "included",
+      "category": "marketing",
+      "description": "Generate marketing-oriented LinkedIn posts from codebase context"
+    },
+    {
+      "name": "case-study-writing",
+      "source": "first-party",
+      "type": "included",
+      "category": "marketing",
+      "description": "B2B case study writing with STAR framework, codebase research, and industry benchmarks"
+    },
+    {
+      "name": "outreach-campaigns",
+      "source": "first-party",
+      "type": "included",
+      "category": "marketing",
+      "description": "Create cold email campaigns in Instantly from client descriptions — minimal rewrite approach"
+    },
+    {
+      "name": "skill-pack-onboard",
+      "source": "first-party",
+      "type": "included",
+      "category": "meta",
+      "description": "Onboarding skill — reviews installed skills, verifies setup, explains capabilities"
+    }
+  ]
+}

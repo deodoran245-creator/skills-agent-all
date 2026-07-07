@@ -1,0 +1,5 @@
+https://assets.globe.gov
+https://assets.globe.gov/
+https://assets.globe.gov/jquery.js
+https://assets.globe.gov/styles.css
+https://assets.globe.gov/globe.js
